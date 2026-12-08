@@ -1,0 +1,42 @@
+.luxury-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  position: relative;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+}
+
+.luxury-card--bordered {
+  border: 1px solid var(--border-subtle);
+}
+
+.luxury-card--padding-none {
+  padding: 0;
+}
+
+.luxury-card--padding-sm {
+  padding: 1.25rem;
+}
+
+.luxury-card--padding-default {
+  padding: 2rem;
+}
+
+.luxury-card--padding-lg {
+  padding: 2.75rem;
+}
+
+.luxury-card--hover {
+  box-shadow: var(--shadow-card);
+}
+
+.luxury-card--hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.luxury-card--glow {
+  box-shadow: var(--shadow-gold-glow);
+  border-color: var(--border-gold);
+}

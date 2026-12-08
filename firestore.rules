@@ -1,0 +1,109 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================================
+    // OMKAR FITNESS — FIRESTORE SECURITY RULES
+    // ========================================================
+    // Authorized Admin Check:
+    // Option A (Recommended): Assign custom claim `admin: true` via Firebase Admin SDK
+    // Option B (Quick setup): Create a document in collection `admins/{uid}` with `{ active: true }`
+    //   OR replace the admin email below with your verified Firebase Auth admin email.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        )
+      );
+    }
+
+    // Helper for validating non-empty string fields
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // --------------------------------------------------------
+    // 1. ADMINS COLLECTION (Private — managed via Firebase Console / Admin SDK)
+    // --------------------------------------------------------
+    match /admins/{adminUid} {
+      allow read: if isAuthenticated() && request.auth.uid == adminUid;
+      allow write: if false;
+    }
+
+    // --------------------------------------------------------
+    // 2. ENQUIRIES COLLECTION
+    // Public visitors can ONLY create a valid enquiry.
+    // Only authorized admins can read, update, or delete enquiries.
+    // --------------------------------------------------------
+    match /enquiries/{enquiryId} {
+      allow create: if isValidString(request.resource.data.fullName, 2, 120)
+        && isValidString(request.resource.data.phone, 7, 25)
+        && isValidString(request.resource.data.fitnessGoal, 2, 80)
+        && isValidString(request.resource.data.preferredTime, 2, 80)
+        && isValidString(request.resource.data.message, 5, 2000)
+        && request.resource.data.status == 'New'
+        && request.resource.data.isRead == false;
+
+      allow read, update, delete: if isAuthorizedAdmin();
+    }
+
+    // --------------------------------------------------------
+    // 3. SERVICES COLLECTION
+    // Public visitors can read only enabled/active services.
+    // Authorized admins can read all and manage all services.
+    // --------------------------------------------------------
+    match /services/{serviceId} {
+      allow read: if resource.data.isActive == true || isAuthorizedAdmin();
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+
+    // --------------------------------------------------------
+    // 4. RESULTS COLLECTION (Transformations & Achievements)
+    // Public visitors can read only published results.
+    // --------------------------------------------------------
+    match /results/{resultId} {
+      allow read: if resource.data.isPublished == true || isAuthorizedAdmin();
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+
+    // --------------------------------------------------------
+    // 5. GALLERY COLLECTION (Photos & Videos)
+    // Public visitors can read only published gallery media.
+    // --------------------------------------------------------
+    match /gallery/{mediaId} {
+      allow read: if resource.data.isPublished == true || isAuthorizedAdmin();
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+
+    // --------------------------------------------------------
+    // 6. TESTIMONIALS COLLECTION
+    // Public visitors can read only published testimonials.
+    // --------------------------------------------------------
+    match /testimonials/{testimonialId} {
+      allow read: if resource.data.isPublished == true || isAuthorizedAdmin();
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+
+    // --------------------------------------------------------
+    // 7. SETTINGS COLLECTION (Public website configuration)
+    // Public visitors can read website contact/hero settings.
+    // Only authorized admins can modify settings.
+    // --------------------------------------------------------
+    match /settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthorizedAdmin();
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

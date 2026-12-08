@@ -1,0 +1,94 @@
+:root {
+  /* ==========================================
+     OMKAR FITNESS DESIGN TOKENS
+     Theme: Premium White + Champagne Gold + Subtle Olive-Green
+     ========================================== */
+
+  /* Champagne-Gold Scale */
+  --gold-50: #FCFBF7;
+  --gold-100: #F6EED9;
+  --gold-200: #EBD9AB;
+  --gold-300: #DEC076;
+  --gold-400: #CFA544; /* Signature Champagne Gold */
+  --gold-500: #B88E2E;
+  --gold-600: #96711E;
+  --gold-700: #735514;
+  --gold-800: #4F3A0D;
+
+  /* Subtle Olive-Green Accent Scale */
+  --olive-50: #F3F6F0;
+  --olive-100: #E4EBE0;
+  --olive-200: #C8D6C1;
+  --olive-400: #7B8F6F;
+  --olive-500: #5D7052;
+  --olive-600: #48583F;
+  --olive-700: #36432F;
+
+  /* Luxury Light Gradients */
+  --gradient-gold: linear-gradient(135deg, #E8D296 0%, #CFA544 52%, #A67F24 100%);
+  --gradient-gold-soft: linear-gradient(135deg, rgba(232, 210, 150, 0.22) 0%, rgba(207, 165, 68, 0.1) 100%);
+  --gradient-ivory: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  --gradient-linen: linear-gradient(135deg, #FAF8F4 0%, #F2ECE0 55%, #EFF3EC 100%);
+  --gradient-olive-soft: linear-gradient(135deg, #F4F7F1 0%, #E9EFE5 100%);
+
+  /* Background Palette (Pure White & Warm Ivory) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAF8F4;
+  --bg-tertiary: #F3EFE6;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay: rgba(250, 248, 244, 0.78);
+  --bg-admin: #F8F6F1;
+  --bg-admin-card: #FFFFFF;
+
+  /* Typography & Neutral Ink */
+  --text-primary: #1F1D19;
+  --text-secondary: #565249;
+  --text-muted: #847E73;
+  --text-gold: #9A741F;
+  --text-olive: #4A5B41;
+
+  /* Semantic Status Colors (Soft Luxury Palette) */
+  --status-success-bg: #EBF4EC;
+  --status-success-text: #2F6B3B;
+  --status-warning-bg: #FEF6E4;
+  --status-warning-text: #9C6B10;
+  --status-danger-bg: #FDEEEC;
+  --status-danger-text: #B5382A;
+  --status-info-bg: #EEF4FA;
+  --status-info-text: #25638F;
+
+  /* Borders */
+  --border-subtle: rgba(207, 165, 68, 0.18);
+  --border-gold: rgba(207, 165, 68, 0.42);
+  --border-gold-solid: #CFA544;
+  --border-olive: rgba(93, 112, 82, 0.26);
+  --border-light: #EAE5DA;
+
+  /* Soft Luxury Shadows */
+  --shadow-xs: 0 2px 10px rgba(31, 29, 25, 0.04);
+  --shadow-subtle: 0 6px 24px rgba(31, 29, 25, 0.05);
+  --shadow-card: 0 12px 34px rgba(31, 29, 25, 0.06);
+  --shadow-card-hover: 0 20px 48px rgba(184, 142, 46, 0.16);
+  --shadow-gold-button: 0 8px 24px rgba(207, 165, 68, 0.30);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout & Spacing */
+  --max-width: 1280px;
+  --max-width-narrow: 960px;
+  --header-height: 82px;
+  --sidebar-width: 268px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
